@@ -1,0 +1,15 @@
+FUNCTION cust_validate_login ( p_username IN VARCHAR2, p_password IN VARCHAR2) RETURN BOOLEAN
+AS
+l_user_id NUMBER;
+BEGIN
+   SELECT 
+        USER_ID into l_user_id
+        FROM app_user
+        WHERE UPPER(user_name) = UPPER(p_username)
+        AND UPPER(user_PASSWORD) = UPPER(p_password);
+ 		
+	APEX_UTIL.SET_SESSION_STATE(p_name=> 'G_USER_ID',p_value=>l_user_id);   
+        RETURN TRUE;
+Exception when no_data_found then
+        return false;
+END cust_validate_login;
